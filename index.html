@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Top Fresher Blueprint | Be #1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#030508;--s1:#080d16;--s2:#0e1422;--s3:#141b2d;--b1:#1a2338;--b2:#243050;--t1:#eef2ff;--t2:#7c8db5;--t3:#3d4f6e;
+--blue:#4f8ef7;--purple:#a855f7;--green:#10d9a0;--orange:#f97316;--pink:#ec4899;--yellow:#eab308;--red:#ef4444;--cyan:#06b6d4}
+body{background:var(--bg);color:var(--t1);font-family:'Inter',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#1a2338;border-radius:2px}
+html{scroll-behavior:smooth}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:99;background:rgba(3,5,8,.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--b1);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-box{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--blue));display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo-t{font-size:13px;font-weight:800;background:linear-gradient(90deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-r{display:flex;gap:4px}
+.nav-r a{color:var(--t2);text-decoration:none;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;border:1px solid transparent;transition:.15s}
+.nav-r a:hover{background:var(--s2);border-color:var(--b1);color:var(--t1)}
+
+/* HERO */
+.hero{padding:64px 24px 48px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 100% 70% at 50% -10%,rgba(16,217,160,.08),transparent 65%),radial-gradient(ellipse 60% 50% at 80% 100%,rgba(79,142,247,.06),transparent);pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(16,217,160,.07);border:1px solid rgba(16,217,160,.2);border-radius:999px;padding:5px 14px;font-size:11px;font-weight:700;color:var(--green);letter-spacing:.08em;margin-bottom:20px}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--green);animation:p 2s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(28px,5.5vw,58px);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:14px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--green),var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:15px;color:var(--t2);max-width:580px;margin:0 auto 32px;line-height:1.7}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.tab{padding:9px 18px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--b1);background:var(--s2);color:var(--t2);text-decoration:none;transition:.15s}
+.tab:hover,.tab.on{border-color:var(--green);color:var(--green);background:rgba(16,217,160,.06)}
+
+/* SECTIONS */
+.wrap{max-width:1080px;margin:0 auto;padding:52px 24px}
+.sec-hd{margin-bottom:28px}
+.sec-tag{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.sec-h{font-size:clamp(20px,3vw,30px);font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
+.sec-d{font-size:13px;color:var(--t2);line-height:1.7;max-width:600px}
+.divider{border:none;border-top:1px solid var(--b1)}
+
+/* CHECKLIST BLOCK */
+.chk-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.chk-card{background:var(--s1);border:1px solid var(--b1);border-radius:14px;overflow:hidden}
+.chk-hd{padding:16px 18px 12px;border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:10px}
+.chk-icon{font-size:20px}
+.chk-title{font-size:13px;font-weight:800}
+.chk-sub{font-size:11px;color:var(--t3);margin-top:1px}
+.chk-items{padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--t2);line-height:1.5}
+.ci .cb{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--b2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;cursor:pointer;transition:.15s;background:var(--s3)}
+.ci .cb.done{background:var(--green);border-color:var(--green);color:#000;font-weight:700}
+.ci.imp .cb{border-color:var(--orange)}
+.ci strong{color:var(--t1)}
+
+/* PROJECT CARDS */
+.proj-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.pjc{background:var(--s1);border:1px solid var(--b1);border-radius:14px;overflow:hidden;transition:.2s;position:relative}
+.pjc:hover{transform:translateY(-3px);border-color:var(--b2);box-shadow:0 14px 36px rgba(0,0,0,.6)}
+.pjc-bar{height:3px}
+.pjc-b{padding:18px}
+.pjc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.pjc-lvl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.pjc-diff{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px}
+.pjc-name{font-size:15px;font-weight:900;margin-bottom:6px;line-height:1.3}
+.pjc-desc{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--s3);border:1px solid var(--b1);color:var(--t3)}
+.wow-box{background:var(--s3);border-radius:8px;padding:10px;font-size:11px;color:var(--t2)}
+.wow-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+
+/* SKILL PILLS SECTION */
+.skill-cat{margin-bottom:24px}
+.sc-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sc-title::before{content:'';width:3px;height:14px;border-radius:2px;background:var(--c,var(--green))}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:7px;border:1px solid var(--b1);background:var(--s2);color:var(--t2);display:flex;align-items:center;gap:6px;transition:.15s;cursor:default}
+.pill:hover{border-color:var(--b2);color:var(--t1)}
+.pill .pstar{font-size:9px}
+
+/* CERT CARDS */
+.cert-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cc{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:flex-start;transition:.2s}
+.cc:hover{border-color:var(--b2);transform:translateY(-2px)}
+.cc-icon{font-size:26px;flex-shrink:0}
+.cc-name{font-size:13px;font-weight:800;margin-bottom:3px}
+.cc-by{font-size:11px;color:var(--t3);margin-bottom:6px}
+.cc-meta{display:flex;gap:6px;flex-wrap:wrap}
+.cm{font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px}
+
+/* SD TABLE */
+.sd-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.sd-card{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:14px;border-left:3px solid var(--c,var(--blue))}
+.sd-n{font-size:13px;font-weight:800;margin-bottom:5px}
+.sd-comps{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.sd-c{font-size:10px;padding:1px 7px;border-radius:3px;background:var(--s3);border:1px solid var(--b1);color:var(--t3);font-weight:600}
+.sd-learn{font-size:11px;color:var(--t3)}
+
+/* DSA PLAN */
+.dsa-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.dsa-card{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:14px}
+.dsa-ph{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.dsa-title{font-size:13px;font-weight:800;margin-bottom:6px}
+.dsa-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.dsa-list li{font-size:11px;color:var(--t2);display:flex;gap:6px;align-items:flex-start}
+.dsa-list li::before{content:'›';font-weight:700;flex-shrink:0}
+
+/* GITHUB SECTION */
+.gh-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gh-item{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:14px;display:flex;gap:10px;align-items:flex-start}
+.gh-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.gh-text{font-size:12px;color:var(--t2);line-height:1.5}
+.gh-text strong{color:var(--t1);display:block;margin-bottom:2px;font-size:13px}
+
+/* COUNTER */
+.counter-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.cnt{background:var(--s2);border:1px solid var(--b1);border-radius:10px;padding:12px 18px;text-align:center}
+.cnt-n{font-size:22px;font-weight:900;font-family:'JetBrains Mono',monospace}
+.cnt-l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-top:2px}
+
+/* BANNER */
+.banner{background:linear-gradient(135deg,rgba(16,217,160,.06),rgba(79,142,247,.06));border:1px solid rgba(16,217,160,.15);border-radius:16px;padding:28px;text-align:center;margin-top:8px}
+.banner h2{font-size:20px;font-weight:900;margin-bottom:8px}
+.banner p{font-size:13px;color:var(--t2);line-height:1.7;max-width:520px;margin:0 auto}
+
+@media(max-width:600px){.nav-r{display:none}h1{font-size:26px}.tabs{gap:4px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="roadmap.html">
+    <div class="logo-box">🏆</div>
+    <span class="logo-t">Top Fresher Blueprint</span>
+  </a>
+  <div class="nav-r">
+    <a href="roadmap.html">Hub</a>
+    <a href="stage1.html">Stage 1</a>
+    <a href="stage2.html">Stage 2</a>
+    <a href="skills.html">Market Intel</a>
+    <a href="index.html">DSA</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="chip"><div class="pulse"></div>&nbsp;Your Unfair Advantage Guide</div>
+  <h1>Be the Fresher<br/><em>Everyone Wants to Hire</em></h1>
+  <p class="hero-sub">Every skill, project, cert, and habit that makes even a 2-year experienced candidate feel threatened. One page. Zero fluff. Just execute.</p>
+  <div class="tabs">
+    <a class="tab" href="skills.html">🧠 Skills</a>
+    <a class="tab" href="#projects">🏗️ Projects</a>
+    <a class="tab" href="#certs">🏅 Certs</a>
+    <a class="tab" href="#dsa">⚡ DSA</a>
+    <a class="tab" href="#sysdesign">⚙️ System Design</a>
+    <a class="tab" href="#github">🐙 GitHub</a>
+    <a class="tab" href="#checklist">✅ Checklist</a>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- COUNTER ROW -->
+<div class="wrap" style="padding-top:36px;padding-bottom:0">
+  <div class="counter-row" id="counters"></div>
+</div>
+
+<!-- SKILLS -->
+<div class="wrap" id="skills">
+  <div class="sec-hd">
+    <div class="sec-tag" style="color:var(--green)">Skill Stack</div>
+    <div class="sec-h">What You Must <em style="font-style:normal;color:var(--green)">Actually Know</em></div>
+    <div class="sec-d">Ranked by demand. ⭐ = must-have for any job. ⭐⭐ = stands out. ⭐⭐⭐ = rare for freshers, instantly shortlisted.</div>
+  </div>
+  <div id="skills-wrap"></div>
+</div>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<div class="wrap" id="projects">
+  <div class="sec-hd">
+    <div class="sec-tag" style="color:var(--orange)">Portfolio Projects</div>
+    <div class="sec-h">10 Projects That Make You <em style="font-style:normal;color:var(--orange)">Unforgettable</em></div>
+    <div class="sec-d">These are not tutorials. These are production-grade projects that interviewers lean in for. Build in order — each one builds on the last.</div>
+  </div>
+  <div class="proj-wrap" id="proj-wrap"></div>
+</div>
+
+<hr class="divider"/>
+
+<!-- CERTIFICATIONS -->
+<div class="wrap" id="certs">
+  <div class="sec-hd">
+    <div class="sec-tag" style="color:var(--yellow)">Certifications</div>
+    <div class="sec-h">Certs That <em style="font-style:normal;color:var(--yellow)">Actually Matter</em></div>
+    <div class="sec-d">Most certs are useless. These ones appear in job listings, get AI/ATS-screened past filters, and give you real talking points.</div>
+  </div>
+  <div class="cert-wrap" id="cert-wrap"></div>
+</div>
+
+<hr class="divider"/>
+
+<!-- DSA PLAN -->
+<div class="wrap" id="dsa">
+  <div class="sec-hd">
+    <div class="sec-tag" style="color:var(--blue)">DSA Roadmap</div>
+    <div class="sec-h">LeetCode Plan to <em style="font-style:normal;color:var(--blue)">Crack Any Interview</em></div>
+    <div class="sec-d">Exact topics, in exact order. Don't jump ahead. Each phase unlocks the next. Target: 450+ problems in 6 months.</div>
+  </div>
+  <div class="dsa-wrap" id="dsa-wrap"></div>
+</div>
+
+<hr class="divider"/>
+
+<!-- SYSTEM DESIGN -->
+<div class="wrap" id="sysdesign">
+  <div class="sec-hd">
+    <div class="sec-tag" style="color:var(--purple)">System Design</div>
+    <div class="sec-h">20 Systems to Design — <em style="font-style:normal;color:var(--purple)">Know These Cold</em></div>
+    <div class="sec-d">Even as a fresher, knowing system design basics gets you ₹5L+ extra. At MNC level, it's non-negotiable. Practice these on Excalidraw weekly.</div>
+  </div>
+  <div class="sd-wrap" id="sd-wrap"></div>
+</div>
+
+<hr class="divider"/>
+
+<!-- GITHUB PROFILE -->
+<div class="wrap" id="github">
+  <div class="sec-hd">
+    <div class="sec-tag" style="color:var(--cyan)">GitHub & Online Presence</div>
+    <div class="sec-h">Your GitHub is Your <em style="font-style:normal;color:var(--cyan)">Real Resume</em></div>
+    <div class="sec-d">Recruiters check GitHub before calling. A weak GitHub = no call back. A strong one = interview before your resume is even read.</div>
+  </div>
+  <div class="gh-wrap" id="gh-wrap"></div>
+</div>
+
+<hr class="divider"/>
+
+<!-- CHECKLIST -->
+<div class="wrap" id="checklist">
+  <div class="sec-hd">
+    <div class="sec-tag" style="color:var(--pink)">The Master Checklist</div>
+    <div class="sec-h">Tick Every Box. <em style="font-style:normal;color:var(--pink)">You're Unstoppable.</em></div>
+    <div class="sec-d">This is the complete checklist. When you can check every single box, you are in the top 1% of all freshers in India. Click to track your progress.</div>
+  </div>
+  <div class="chk-wrap" id="chk-wrap"></div>
+
+  <div class="banner" style="margin-top:28px">
+    <div style="font-size:36px;margin-bottom:12px">🏆</div>
+    <h2>You Are Ready When All Boxes Are Checked</h2>
+    <p>A fresher with 3 good projects, 200+ LC solved, one certification, active GitHub, and a polished LinkedIn will outcompete 90% of people with 1–2 years of experience. Start today. Ship weekly.</p>
+  </div>
+</div>
+
+<div style="text-align:center;padding:28px 24px;border-top:1px solid var(--b1);color:var(--t3);font-size:12px">
+  Top Fresher Blueprint · <a href="roadmap.html" style="color:var(--green);text-decoration:none">Back to Hub</a>
+</div>
+
+<script>
+const C={green:'#10d9a0',blue:'#4f8ef7',purple:'#a855f7',orange:'#f97316',pink:'#ec4899',yellow:'#eab308',red:'#ef4444',cyan:'#06b6d4'};
+
+// COUNTERS
+const counters=[
+  {n:'10',l:'Projects to Ship',c:C.orange},
+  {n:'450+',l:'LC Problems Target',c:C.blue},
+  {n:'8',l:'Certifications',c:C.yellow},
+  {n:'20',l:'Systems to Design',c:C.purple},
+  {n:'12+',l:'Core Skills',c:C.green},
+  {n:'Top 1%',l:'Fresher Goal',c:C.pink},
+];
+const cRow=document.getElementById('counters');
+counters.forEach(c=>{
+  cRow.innerHTML+=`<div class="cnt"><div class="cnt-n" style="color:${c.c}">${c.n}</div><div class="cnt-l">${c.l}</div></div>`;
+});
+
+// SKILLS
+const skillCats=[
+  {c:C.green,title:'Core — Non-Negotiable (Every Company)',skills:[
+    {n:'Data Structures & Algorithms',stars:'⭐',note:'Gate to every interview'},
+    {n:'One Language Deeply (Python or JavaScript)',stars:'⭐',note:'Know it inside-out'},
+    {n:'Git & GitHub',stars:'⭐',note:'Version control + portfolio'},
+    {n:'SQL / PostgreSQL',stars:'⭐',note:'Asked in 80% of interviews'},
+    {n:'REST API Design & HTTP',stars:'⭐',note:'Core backend skill'},
+    {n:'OOP & Clean Code Principles',stars:'⭐',note:'Every company tests this'},
+  ]},
+  {c:C.blue,title:'Mid-Tier — Stands Out at Startups',skills:[
+    {n:'Node.js or FastAPI (Backend Framework)',stars:'⭐⭐',note:'#1 hired skill at startups'},
+    {n:'MongoDB / NoSQL',stars:'⭐⭐',note:'Most startups use Mongo'},
+    {n:'Authentication — JWT, bcrypt, OAuth',stars:'⭐⭐',note:'Security = seniority'},
+    {n:'Redis — Caching & Pub/Sub',stars:'⭐⭐',note:'System design + performance'},
+    {n:'Docker & Containers',stars:'⭐⭐',note:'DevOps basics expected in 2026'},
+    {n:'Testing — Jest / Pytest',stars:'⭐⭐',note:'Shows maturity'},
+  ]},
+  {c:C.purple,title:'Advanced — Rare for Freshers = Instantly Hired',skills:[
+    {n:'System Design (HLD & LLD)',stars:'⭐⭐⭐',note:'₹5L+ instant salary bump'},
+    {n:'AWS (EC2, S3, RDS, Lambda)',stars:'⭐⭐⭐',note:'Cloud = 2026 expectation'},
+    {n:'Kubernetes & CI/CD Pipelines',stars:'⭐⭐⭐',note:'DevOps maturity, rare freshers'},
+    {n:'AI/LLM Integration (OpenAI, LangChain)',stars:'⭐⭐⭐',note:'Hottest skill in 2026'},
+    {n:'Kafka / Message Queues',stars:'⭐⭐⭐',note:'Distributed systems signal'},
+    {n:'Terraform (Infrastructure as Code)',stars:'⭐⭐⭐',note:'Earns SDE2 salary as fresher'},
+  ]},
+  {c:C.cyan,title:'Soft Power — Clinch Tie-Breaks',skills:[
+    {n:'Technical Writing (Blogs / Docs)',stars:'⭐',note:'Shows communication + depth'},
+    {n:'LinkedIn Presence (3x/week posting)',stars:'⭐',note:'Builds inbound opportunities'},
+    {n:'Competitive Programming (Codeforces)',stars:'⭐⭐',note:'Shows raw problem-solving'},
+    {n:'Open Source Contributions',stars:'⭐⭐',note:'Merged PRs = instant credibility'},
+  ]},
+];
+const sw=document.getElementById('skills-wrap');
+skillCats.forEach(cat=>{
+  let html=`<div class="skill-cat"><div class="sc-title" style="--c:${cat.c}">${cat.title}</div><div class="pills">`;
+  cat.skills.forEach(s=>{
+    html+=`<div class="pill" style="border-color:${cat.c}22"><span style="font-size:10px">${s.stars}</span> <strong style="color:#fff">${s.n}</strong> <span class="pstar" style="color:${cat.c};font-size:10px">· ${s.note}</span></div>`;
+  });
+  html+=`</div></div>`;
+  sw.innerHTML+=html;
+});
+
+// PROJECTS
+const projects=[
+  {color:C.green,level:'BEGINNER',diff:'Build: Week 2',name:'Portfolio Website + GitHub Profile README',
+   desc:'Stunning personal portfolio with animated sections, project showcases, skill bars, and contact form. Plus a custom GitHub profile README with stats.',
+   tags:['HTML/CSS','JavaScript','GitHub Pages','Animations','SEO'],
+   wow:'Every recruiter Googles you. This is your digital storefront. 80% of freshers have nothing here.'},
+  {color:C.blue,level:'BEGINNER',diff:'Build: Week 4',name:'Production Auth API (JWT + Refresh Tokens)',
+   desc:'Full auth system: register, login, JWT access + refresh tokens, bcrypt, email OTP verification, password reset, role-based access, rate limiting, Swagger docs.',
+   tags:['Node.js/FastAPI','PostgreSQL','JWT','Redis','Nodemailer','Docker'],
+   wow:'Auth is the #1 discussed topic in backend interviews. You can talk about token rotation, security flaws, session vs JWT with real experience.'},
+  {color:C.orange,level:'INTERMEDIATE',diff:'Build: Week 7',name:'Full-Stack Blog CMS with Analytics',
+   desc:'Blog with Markdown editor, categories, tags, full-text search, view counters, comments, like system, and analytics dashboard showing top posts.',
+   tags:['Node.js','MongoDB','React','Cloudinary','Chart.js','Railway'],
+   wow:'Shows end-to-end product thinking. Most freshers build APIs without a real UI. This is a complete product.'},
+  {color:C.purple,level:'INTERMEDIATE',diff:'Build: Week 9',name:'E-Commerce REST API (Production Grade)',
+   desc:'Products, categories, cart, Stripe checkout, order tracking, admin dashboard, inventory, email receipts, analytics endpoint. Auth + role-based access.',
+   tags:['Node.js','PostgreSQL','Redis','Stripe','Docker','GitHub Actions'],
+   wow:'30-min deep-dives happen on this project alone. Every decision is a conversation — concurrent cart updates, idempotent payments, inventory locks.'},
+  {color:C.pink,level:'INTERMEDIATE',diff:'Build: Week 11',name:'Real-Time Chat App with Scaling',
+   desc:'Rooms, DMs, online presence, typing indicators, read receipts, message history, media sharing. Redis pub/sub for multiple server instances.',
+   tags:['Socket.io','Node.js','MongoDB','Redis Pub/Sub','React','Docker'],
+   wow:'Real-time systems are the #1 system design interview topic. You built one — you speak from experience, not theory.'},
+  {color:C.cyan,level:'ADVANCED',diff:'Build: Month 3',name:'Distributed Rate Limiter (npm Package)',
+   desc:'Token bucket + sliding window implementation with Redis backend. Lua scripts for atomicity. Per-user/per-IP/per-route rules. Published on npm.',
+   tags:['Node.js','Redis','Lua','npm','Unit Tests','Benchmarks'],
+   wow:'Publishing a real npm package as a fresher is EXTREMELY rare. FAANG engineers will genuinely be intrigued. Instant conversation.'},
+  {color:C.yellow,level:'ADVANCED',diff:'Build: Month 3',name:'Twitter Clone Backend (Scalable)',
+   desc:'Tweet CRUD, timeline fanout (write + read hybrid), follower graph, trending hashtags, Cassandra for timelines, Redis feed cache, Kafka for async events.',
+   tags:['Node.js','Cassandra','Redis','Kafka','PostgreSQL','Docker'],
+   wow:'Covers Twitter, Kafka, Cassandra, Redis, and fanout in one project. Answers 10 different system design questions from one experience.'},
+  {color:C.red,level:'ADVANCED',diff:'Build: Month 4',name:'Mini Search Engine (Crawler → Index → Search)',
+   desc:'Web crawler → HTML parser → TF-IDF inverted index → ranked results with PageRank scoring. Search UI with query expansion and result highlighting.',
+   tags:['Python','FastAPI','Redis','BeautifulSoup','React','Elasticsearch'],
+   wow:'Implements real CS algorithms from scratch. FAANG interviewers genuinely respect this. Starts conversations about scale, crawling, and ranking.'},
+  {color:C.green,level:'AI TIER',diff:'Build: Month 5',name:'AI Resume Analyzer + ATS Scorer',
+   desc:'Upload PDF → extract → score vs ATS keywords → GPT-powered suggestions → tailored cover letter generator → export PDF. Full stack with live demo.',
+   tags:['FastAPI','OpenAI API','LangChain','React','PostgreSQL','Pinecone'],
+   wow:'Solves a real problem for millions. Gets shared on LinkedIn. Shows AI integration that\'s worth ₹3–5L premium in 2026.'},
+  {color:C.purple,level:'AI TIER',diff:'Build: Month 5',name:'RAG Knowledge Base (Ask-Your-Docs)',
+   desc:'Upload PDFs/URLs → chunk + embed → vector store → semantic search → GPT answers with source citations → shareable workspaces → chat history.',
+   tags:['LangChain','OpenAI','Pinecone','FastAPI','React','Docker'],
+   wow:'RAG is the #1 enterprise AI architecture in 2026. Built one end-to-end → you\'re ahead of 99% of freshers and most seniors.'},
+];
+const pw=document.getElementById('proj-wrap');
+projects.forEach(p=>{
+  pw.innerHTML+=`
+  <div class="pjc">
+    <div class="pjc-bar" style="background:${p.color}"></div>
+    <div class="pjc-b">
+      <div class="pjc-top">
+        <span class="pjc-lvl" style="background:${p.color}18;color:${p.color}">${p.level}</span>
+        <span class="pjc-diff" style="background:var(--s3);color:var(--t3)">${p.diff}</span>
+      </div>
+      <div class="pjc-name">${p.name}</div>
+      <div class="pjc-desc">${p.desc}</div>
+      <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="wow-box"><div class="wow-lbl" style="color:${p.color}">⚡ Why This Stands Out</div>${p.wow}</div>
+    </div>
+  </div>`;
+});
+
+// CERTIFICATIONS
+const certs=[
+  {icon:'☁️',name:'AWS Cloud Practitioner',by:'Amazon Web Services',cost:'₹8,500',time:'3 weeks prep',free:false,must:true,why:'Appears in 50%+ of job listings. Shows cloud maturity no other fresher has.'},
+  {icon:'🍃',name:'MongoDB Certified Developer',by:'MongoDB University',cost:'FREE',time:'2 weeks',free:true,must:true,why:'Free + respected by all startups. university.mongodb.com — pass M001 + M121.'},
+  {icon:'📬',name:'Postman API Fundamentals',by:'Postman',cost:'FREE',time:'2 days',free:true,must:true,why:'Free, fast, and appears on JD filters. postman.com/student-program.'},
+  {icon:'🔷',name:'Microsoft Azure Fundamentals (AZ-900)',by:'Microsoft',cost:'₹4,500',time:'2 weeks',free:false,must:false,why:'Good alternative to AWS CP. Microsoft Learning has free prep material.'},
+  {icon:'🐳',name:'Docker Certified Associate',by:'Docker Inc.',cost:'$195',time:'1 month',free:false,must:false,why:'Very rare for freshers. Immediately flags you as DevOps-aware.'},
+  {icon:'📊',name:'Google Data Analytics Certificate',by:'Coursera (Google)',cost:'₹1,500/mo',time:'6 weeks',free:false,must:false,why:'Good for data-adjacent roles. Shows analytical thinking beyond coding.'},
+  {icon:'🤗',name:'DeepLearning.AI Prompt Engineering',by:'DeepLearning.AI',cost:'FREE',time:'1 week',free:true,must:false,why:'Free, fast, shows AI thinking. Andrew Ng-backed. Great for AI-forward startups.'},
+  {icon:'☸️',name:'Certified Kubernetes Application Developer (CKAD)',by:'CNCF',cost:'$395',time:'2 months',free:false,must:false,why:'Advanced — do this after AWS CP. Instantly flags you as senior-level DevOps.'},
+];
+const cw=document.getElementById('cert-wrap');
+certs.forEach(c=>{
+  cw.innerHTML+=`
+  <div class="cc">
+    <div class="cc-icon">${c.icon}</div>
+    <div>
+      <div class="cc-name">${c.name} ${c.must?'<span style="font-size:9px;color:var(--green);font-weight:700">MUST</span>':''}</div>
+      <div class="cc-by">${c.by}</div>
+      <div class="cc-meta">
+        <span class="cm" style="background:${c.free?'rgba(16,217,160,.1)':'rgba(234,179,8,.1)'};color:${c.free?'var(--green)':'var(--yellow)'}">${c.cost}</span>
+        <span class="cm" style="background:var(--s3);color:var(--t3)">${c.time}</span>
+      </div>
+      <div style="font-size:11px;color:var(--t3);margin-top:8px;line-height:1.5">${c.why}</div>
+    </div>
+  </div>`;
+});
+
+// DSA PLAN
+const dsaPlan=[
+  {c:C.green,ph:'Phase 1 · Month 1',title:'Foundations (50 problems)',items:['Arrays & Strings — two pointers, sliding window','Hashing — HashMap, HashSet patterns','Recursion basics — understand the call stack','Big O — analyze every solution you write','LeetCode: 30 Easy + 20 Medium speed runs']},
+  {c:C.blue,ph:'Phase 2 · Month 2',title:'Trees & Graphs (80 problems)',items:['Binary Trees — 4 traversals, height, diameter','BST — insert, delete, search, validate','BFS — level order, shortest path, matrix problems','DFS — connected components, path finding','Graph: directed, undirected, cycle detection']},
+  {c:C.orange,ph:'Phase 3 · Month 3',title:'Core Patterns (90 problems)',items:['Binary Search — on answer space, not just arrays','Monotonic Stack — next greater, histogram, rain water','Heap / Priority Queue — top-K, merge K lists','Intervals — merge, insert, sweep line','Stack + Queue — implement from scratch']},
+  {c:C.purple,ph:'Phase 4 · Month 4',title:'Dynamic Programming (80 problems)',items:['1D DP — climbing stairs, house robber, coin change','2D DP — grid paths, LCS, edit distance','Knapsack variants — 0/1, unbounded, partition','String DP — palindrome, regex, wildcard matching','DP on trees — diameter, max path sum']},
+  {c:C.pink,ph:'Phase 5 · Month 5',title:'Advanced Topics (70 problems)',items:['Backtracking — permutations, subsets, N-queens','Trie — insert, search, prefix count','Union Find — components, Kruskal\'s MST','Segment Trees — range queries (conceptual)','Bit Manipulation — XOR tricks, subsets']},
+  {c:C.yellow,ph:'Phase 6 · Month 6',title:'Interview Sprint (80 problems)',items:['Blind 75 — complete 100%, timed practice','Company filter — LeetCode Amazon/Google/Flipkart 30d','10 mock interviews — Pramp.com (free)','Review ALL wrong answers — keep mistake log','Full contest: Codeforces Div3 every week']},
+];
+const dw=document.getElementById('dsa-wrap');
+dsaPlan.forEach(d=>{
+  dw.innerHTML+=`
+  <div class="dsa-card" style="border-top:3px solid ${d.c}">
+    <div class="dsa-ph" style="color:${d.c}">${d.ph}</div>
+    <div class="dsa-title">${d.title}</div>
+    <ul class="dsa-list">${d.items.map(i=>`<li style="--lc:${d.c}"><span style="color:${d.c}">›</span>${i}</li>`).join('')}</ul>
+  </div>`;
+});
+
+// SYSTEM DESIGN
+const systems=[
+  {c:C.blue,n:'URL Shortener (Bitly)',comps:['Base62','Cassandra','Redis','Analytics'],learn:'ID generation, caching, analytics'},
+  {c:C.purple,n:'Twitter / X Feed',comps:['Fanout','Cassandra','Redis','Kafka'],learn:'Fanout models, celebrity problem'},
+  {c:C.green,n:'WhatsApp Chat',comps:['WebSockets','Message Queue','E2E Encrypt','Presence'],learn:'Real-time sync, offline delivery'},
+  {c:C.orange,n:'Netflix Streaming',comps:['CDN','Transcoding','ABR','S3','Micro'],learn:'Video pipeline, CDN strategy'},
+  {c:C.pink,n:'Uber / Ride Sharing',comps:['QuadTree','Geo Hash','Surge Pricing','GPS'],learn:'Geospatial indexing, matching'},
+  {c:C.yellow,n:'Google Drive',comps:['Chunk Upload','Delta Sync','S3','Metadata DB'],learn:'File sync, conflict resolution'},
+  {c:C.cyan,n:'Notification System',comps:['Kafka','Push/SMS/Email','DLQ','Templates'],learn:'Async event-driven, at-least-once'},
+  {c:C.red,n:'Rate Limiter',comps:['Token Bucket','Sliding Window','Redis Lua','API GW'],learn:'Distributed counters, atomicity'},
+  {c:C.purple,n:'Search Autocomplete',comps:['Trie','Redis Sorted Set','Typeahead Cache'],learn:'Low-latency, ranking signals'},
+  {c:C.blue,n:'Payment Gateway',comps:['Idempotency Keys','Distributed Txn','PCI','Fraud'],learn:'Financial transactions, idempotency'},
+  {c:C.green,n:'Instagram Photos',comps:['S3 + CDN','Async Resize','Follow Graph','Feed'],learn:'BLOB storage, hybrid fanout'},
+  {c:C.orange,n:'Google Maps',comps:['Map Tiles','Graph/Roads','A*','Traffic','ETA'],learn:'Graph at scale, tile rendering'},
+  {c:C.pink,n:'Distributed Cache',comps:['Consistent Hashing','LRU','Replication','TTL'],learn:'Eviction policies, cache aside'},
+  {c:C.cyan,n:'Web Crawler',comps:['BFS Queue','DNS','Robots.txt','Bloom Filter'],learn:'Distributed crawling, dedup'},
+  {c:C.yellow,n:'Pub/Sub System (Kafka)',comps:['Topics','Partitions','Consumer Groups','Offset'],learn:'At-least-once, consumer lag'},
+  {c:C.red,n:'Distributed ID (Snowflake)',comps:['Timestamp','Machine ID','Sequence','Clock Skew'],learn:'Unique ID generation, monotonic'},
+  {c:C.blue,n:'Logging / Monitoring',comps:['Log Aggregation','Prometheus','Grafana','Alert'],learn:'Observability, cardinality'},
+  {c:C.purple,n:'Online Code Judge',comps:['Sandbox','Code Queue','stdin/stdout','Resource Limits'],learn:'Secure sandboxing, execution'},
+  {c:C.green,n:'Google Docs (Collab)',comps:['OT / CRDT','WebSockets','Version History'],learn:'Operational transform, conflict'},
+  {c:C.orange,n:'E-Commerce Platform',comps:['Inventory Locking','Cart','Checkout','Search','Reco'],learn:'Distributed transactions, catalog'},
+];
+const sdw=document.getElementById('sd-wrap');
+systems.forEach(s=>{
+  sdw.innerHTML+=`
+  <div class="sd-card" style="--c:${s.c}">
+    <div class="sd-n">${s.n}</div>
+    <div class="sd-comps">${s.comps.map(c=>`<span class="sd-c">${c}</span>`).join('')}</div>
+    <div class="sd-learn">📌 ${s.learn}</div>
+  </div>`;
+});
+
+// GITHUB / PRESENCE
+const ghItems=[
+  {c:C.green,title:'Pinned Repos (6)',text:'Pin your 6 best projects. Top 3 must have live demo links. Every pinned repo needs a README with screenshot.'},
+  {c:C.blue,title:'Profile README',text:'Custom github.com/username README with your bio, tech stack badges, GitHub stats (github-readme-stats), and contribution snake.'},
+  {c:C.orange,title:'Green Squares',text:'Commit every single day. Even one small commit counts. 90-day streak minimum. Recruiters scroll the contribution graph.'},
+  {c:C.purple,title:'Open Source PR',text:'Get at least one PR merged in any active open source repo. Find "good first issue" on github.com/explore.'},
+  {c:C.pink,title:'Every Repo = README',text:'100% of your repos must have a README with: what it does, how to run it locally, tech stack, and a screenshot or GIF.'},
+  {c:C.yellow,title:'npm or PyPI Package',text:'Publish one utility library. Even if 0 downloads — it shows you know the full developer workflow end-to-end.'},
+  {c:C.cyan,title:'Live Demo Links',text:'Vercel or Netlify for frontend (free). Railway or Render for backend (free). Every project with a hosted live URL in About section.'},
+  {c:C.red,title:'Stars + Topics',text:'Add topics/tags to every repo: nodejs, rest-api, postgresql etc. Star repos you genuinely use — shows taste to any viewer.'},
+];
+const ghw=document.getElementById('gh-wrap');
+ghItems.forEach(g=>{
+  ghw.innerHTML+=`
+  <div class="gh-item">
+    <div class="gh-dot" style="background:${g.c}"></div>
+    <div class="gh-text"><strong>${g.title}</strong>${g.text}</div>
+  </div>`;
+});
+
+// CHECKLIST
+const checklists=[
+  {icon:'🧠',title:'DSA Minimum Bar',sub:'Before applying anywhere',color:C.blue,items:[
+    {t:'Solved 150+ LeetCode (100 Easy + 50 Medium)',imp:true},
+    {t:'Know all 15 DSA patterns by name and template'},
+    {t:'Completed Striver A2Z or NeetCode 150',imp:true},
+    {t:'Timed practice: Easy ≤ 15 min, Medium ≤ 30 min'},
+    {t:'Done at least 3 mock interviews (Pramp.com)'},
+    {t:'Active Codeforces account (even Pupil rating)'},
+  ]},
+  {icon:'🏗️',title:'Projects Shipped',sub:'Live demo required for each',color:C.orange,items:[
+    {t:'Portfolio website live on GitHub Pages',imp:true},
+    {t:'Auth API with JWT + refresh tokens — live URL',imp:true},
+    {t:'Full-stack project with frontend + backend + DB',imp:true},
+    {t:'E-commerce or complex CRUD API (your capstone)'},
+    {t:'One AI-powered project using OpenAI/Gemini'},
+    {t:'One npm/PyPI published package'},
+  ]},
+  {icon:'🏅',title:'Certifications Done',sub:'Resume filter passers',color:C.yellow,items:[
+    {t:'AWS Cloud Practitioner (exam passed)',imp:true},
+    {t:'MongoDB Developer Certification (free)',imp:true},
+    {t:'Postman API Fundamentals (free, 2 days)',imp:true},
+    {t:'Any DeepLearning.AI short course (AI signal)'},
+    {t:'Docker basics certified or documented project'},
+  ]},
+  {icon:'🐙',title:'GitHub Profile',sub:'Your public face',color:C.cyan,items:[
+    {t:'6 pinned repos with live URLs + READMEs',imp:true},
+    {t:'Custom profile README with stats + badges',imp:true},
+    {t:'Commit streak: at least 60 days unbroken'},
+    {t:'At least 1 merged open source PR'},
+    {t:'All repos have description + topics set'},
+    {t:'profile photo is professional'},
+  ]},
+  {icon:'💼',title:'LinkedIn Optimized',sub:'Inbound = best source',color:C.purple,items:[
+    {t:'Headline: Role + Stack + What You Build (not "Student")',imp:true},
+    {t:'All 6 projects listed with live links'},
+    {t:'500+ connections (send 10/day for 50 days)'},
+    {t:'Posting 3× per week: project demos, learnings'},
+    {t:'"Open to Work" visible to recruiters only'},
+    {t:'All certifications added with verify links'},
+  ]},
+  {icon:'📄',title:'Resume Ready',sub:'ATS-beating, one page',color:C.green,items:[
+    {t:'One page only. PDF. Clean font.'},
+    {t:'Each project: tech + impact metric (e.g. 10k users)',imp:true},
+    {t:'Skills section: exactly matches common JD keywords'},
+    {t:'GitHub + LinkedIn + Portfolio link at top'},
+    {t:'Zero grammar mistakes. Checked by Grammarly'},
+    {t:'ATS score checked on jobscan.co > 80%'},
+  ]},
+  {icon:'⚙️',title:'System Design Basics',sub:'Even for fresher roles',color:C.pink,items:[
+    {t:'Can design URL shortener, chat app, notification system'},
+    {t:'Know: load balancer, CDN, caching, message queues'},
+    {t:'Read: ByteByteGo / System Design Primer (GitHub)'},
+    {t:'Practiced 5+ designs on Excalidraw out loud'},
+    {t:'Understand CAP theorem, database sharding'},
+  ]},
+  {icon:'🤝',title:'Soft Power',sub:'What clinches the offer',color:C.red,items:[
+    {t:'Can explain any project in 2 min without notes',imp:true},
+    {t:'3 STAR behavioral stories (failure, conflict, win)'},
+    {t:'Applied to 200+ jobs in total (track spreadsheet)'},
+    {t:'10 direct LinkedIn referral asks sent'},
+    {t:'Technical blog: at least 1 published post'},
+    {t:'Followed up on every application after 5 days'},
+  ]},
+];
+const ckw=document.getElementById('chk-wrap');
+const stored=JSON.parse(localStorage.getItem('fresher-chk')||'{}');
+checklists.forEach((cl,ci)=>{
+  const div=document.createElement('div');
+  div.className='chk-card';
+  let items='';
+  cl.items.forEach((it,ii)=>{
+    const key=`${ci}-${ii}`;
+    const done=stored[key];
+    items+=`<div class="ci${it.imp?' imp':''}">
+      <div class="cb${done?' done':''}" onclick="tick('${key}',this)">${done?'✓':''}</div>
+      <span>${it.imp?`<strong>${it.t}</strong>`:it.t}</span>
+    </div>`;
+  });
+  div.innerHTML=`
+    <div class="chk-hd" style="border-left:3px solid ${cl.color}">
+      <div class="chk-icon">${cl.icon}</div>
+      <div><div class="chk-title">${cl.title}</div><div class="chk-sub">${cl.sub}</div></div>
+    </div>
+    <div class="chk-items">${items}</div>`;
+  ckw.appendChild(div);
+});
+function tick(key,el){
+  const d=JSON.parse(localStorage.getItem('fresher-chk')||'{}');
+  if(d[key]){delete d[key];el.classList.remove('done');el.textContent='';}
+  else{d[key]=1;el.classList.add('done');el.textContent='✓';}
+  localStorage.setItem('fresher-chk',JSON.stringify(d));
+}
+</script>
+</body>
+</html>

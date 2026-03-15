@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Skill Stack — 2026 Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --surface: #1c1c28;
+    --surface2: #222232;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0eff8;
+    --muted: #8884a8;
+    --muted2: #5a577a;
+    --accent-green: #2deca8;
+    --accent-blue: #4d9fff;
+    --accent-pink: #f060b0;
+    --accent-amber: #ffb340;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND GRID */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(45,236,168,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  .header {
+    position: relative;
+    z-index: 10;
+    padding: 5rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .header-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent-green);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent-green);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 span.accent { color: var(--accent-green); }
+
+  .header-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* CONTROLS */
+  .controls {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 0 auto 3rem;
+    padding: 0 2rem;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted2);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px 11px 40px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input::placeholder { color: var(--muted2); }
+  .search-input:focus { border-color: var(--accent-green); }
+
+  .filter-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover { border-color: var(--border2); color: var(--text); }
+  .filter-btn.active { background: var(--accent-green); border-color: var(--accent-green); color: #0a0a0f; font-weight: 500; }
+  .filter-btn.active-blue { background: var(--accent-blue); border-color: var(--accent-blue); color: #0a0a0f; font-weight: 500; }
+  .filter-btn.active-pink { background: var(--accent-pink); border-color: var(--accent-pink); color: #fff; font-weight: 500; }
+  .filter-btn.active-amber { background: var(--accent-amber); border-color: var(--accent-amber); color: #0a0a0f; font-weight: 500; }
+
+  /* MAIN */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* TIER SECTION */
+  .tier-section {
+    margin-bottom: 3.5rem;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tier-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tier-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .tier-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .tier-stars { font-size: 14px; margin-left: auto; }
+
+  /* SKILL GRID */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  /* SKILL CARD */
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .skill-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  .skill-card.open {
+    border-color: var(--border2);
+  }
+
+  .card-header {
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+  }
+
+  .card-left { flex: 1; min-width: 0; }
+
+  .card-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .card-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  .card-arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.25s, background 0.2s;
+    margin-top: 2px;
+  }
+
+  .skill-card.open .card-arrow {
+    transform: rotate(45deg);
+  }
+
+  .card-arrow svg {
+    width: 12px; height: 12px;
+    stroke: var(--muted);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* CARD BODY */
+  .card-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .card-body.open { display: block; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted2);
+    margin-bottom: 8px;
+    margin-top: 14px;
+  }
+
+  .section-label:first-child { margin-top: 0; }
+
+  .what-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 4px;
+  }
+
+  /* RESOURCES */
+  .resources { display: flex; flex-direction: column; gap: 10px; }
+
+  .resource-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    background: var(--bg3);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    transition: border-color 0.18s;
+    text-decoration: none;
+  }
+
+  .resource-item:hover { border-color: var(--border2); }
+
+  .resource-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .resource-info { flex: 1; min-width: 0; }
+
+  .resource-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .resource-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .resource-url {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-blue);
+    opacity: 0.8;
+  }
+
+  /* NO RESULTS */
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--muted2);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted2);
+    letter-spacing: 0.06em;
+  }
+
+  /* SCROLL TO TOP */
+  .top-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s;
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  .top-btn.visible { opacity: 1; transform: translateY(0); }
+  .top-btn:hover { border-color: var(--accent-green); color: var(--accent-green); }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--accent-green);
+    z-index: 1000;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* HIGHLIGHT */
+  mark {
+    background: rgba(45,236,168,0.25);
+    color: var(--accent-green);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .header { padding: 3rem 1.2rem 2rem; }
+    main, .controls { padding-left: 1.2rem; padding-right: 1.2rem; }
+    h1 { font-size: 2.4rem; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .filter-btns { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<header class="header">
+  <div class="header-eyebrow">2026 Edition · Ranked by Demand</div>
+  <h1>Dev Skill<br><span class="accent">Stack</span></h1>
+  <p class="header-sub">Everything you actually need to get hired — ranked by demand, with every resource you need to learn it. Click any skill to expand.</p>
+  <div class="header-stats">
+    <div class="stat"><span class="stat-num">22</span><span class="stat-label">Skills Mapped</span></div>
+    <div class="stat"><span class="stat-num">70+</span><span class="stat-label">Resources Curated</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Tiers</span></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" type="text" id="search" placeholder="Search skills, tools, or resources..." oninput="filterAll(this.value)">
+  </div>
+  <div class="filter-btns">
+    <button class="filter-btn active" data-tier="all" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" data-tier="0" onclick="setFilter('0',this)">⭐ Core</button>
+    <button class="filter-btn" data-tier="1" onclick="setFilter('1',this)">⭐⭐ Mid-Tier</button>
+    <button class="filter-btn" data-tier="2" onclick="setFilter('2',this)">⭐⭐⭐ Advanced</button>
+    <button class="filter-btn" data-tier="3" onclick="setFilter('3',this)">Soft Power</button>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<footer>
+  Built for developers · 2026 Hiring Roadmap · Click any card to expand resources
+</footer>
+
+<a class="top-btn" id="topBtn" href="#" title="Back to top">↑</a>
+
+<script>
+const TIERS = [
+  {
+    title: "Core — Non-Negotiable",
+    stars: "⭐",
+    accent: "#2deca8",
+    badgeBg: "rgba(45,236,168,0.12)",
+    badgeColor: "#2deca8",
+    skills: [
+      {
+        name: "Data Structures & Algorithms",
+        tag: "Gate to every interview",
+        what: "Arrays, linked lists, trees, graphs, heaps, hashmaps, stacks & queues. Sorting, searching, recursion, dynamic programming, greedy algorithms, sliding window, two pointers. Know time & space complexity for everything.",
+        resources: [
+          { name: "NeetCode 150", desc: "Curated 150 problems with video solutions. The best structured starting point.", url: "https://neetcode.io/practice", dot: "#2deca8" },
+          { name: "Striver's A2Z Sheet", desc: "430+ problems with full roadmap — go-to for Indian tech placements.", url: "https://takeuforward.org/strivers-a2z-dsa-course/", dot: "#2deca8" },
+          { name: "LeetCode", desc: "Primary practice platform. Do Easy → Medium → Hard per topic systematically.", url: "https://leetcode.com", dot: "#1aad80" },
+          { name: "Abdul Bari (YouTube)", desc: "Best algorithm visualizations on the internet. Free, clear, comprehensive.", url: "https://www.youtube.com/@abdul_bari", dot: "#1aad80" },
+          { name: "Cracking the Coding Interview", desc: "Classic interview prep book. Timeless for core fundamentals.", url: "https://www.crackingthecodinginterview.com/", dot: "#0f7a5a" },
+        ]
+      },
+      {
+        name: "One Language Deeply (Python or JS)",
+        tag: "Know it inside-out",
+        what: "Python: list comprehensions, generators, decorators, async/await, type hints, the full stdlib. JS: closures, event loop, prototypes, ES6+, async/promises/generators, modules, WeakMap/WeakSet.",
+        resources: [
+          { name: "Fluent Python (book)", desc: "Deep Python internals. Best book for going beyond the basics.", url: "https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/", dot: "#2deca8" },
+          { name: "You Don't Know JS (free)", desc: "6-book series on JS engine, scope, async. Free on GitHub. Essential.", url: "https://github.com/getify/You-Dont-Know-JS", dot: "#2deca8" },
+          { name: "javascript.info", desc: "Modern JS tutorial, excellent from beginner to advanced. Very well written.", url: "https://javascript.info", dot: "#1aad80" },
+          { name: "Exercism.io", desc: "Language tracks with mentored exercises. Excellent for both Python & JS.", url: "https://exercism.org", dot: "#0f7a5a" },
+        ]
+      },
+      {
+        name: "Git & GitHub",
+        tag: "Version control + portfolio",
+        what: "git init/add/commit/push/pull, branching strategies (gitflow vs trunk), merge vs rebase, conflict resolution, PRs & code review, GitHub Actions basics, tags, stash.",
+        resources: [
+          { name: "Pro Git (free book)", desc: "The definitive Git reference. Available free at git-scm.com.", url: "https://git-scm.com/book/en/v2", dot: "#2deca8" },
+          { name: "Learn Git Branching (interactive)", desc: "Visual, gamified browser tool to master branching. Genuinely fun.", url: "https://learngitbranching.js.org/", dot: "#2deca8" },
+          { name: "GitHub Docs", desc: "Official docs covering Actions, Pages, and all collaboration workflows.", url: "https://docs.github.com", dot: "#1aad80" },
+        ]
+      },
+      {
+        name: "SQL / PostgreSQL",
+        tag: "Asked in 80% of interviews",
+        what: "SELECT, all JOIN types, GROUP BY, HAVING, subqueries, CTEs, window functions (ROW_NUMBER, RANK, LAG/LEAD), indexes, EXPLAIN/ANALYZE, transactions, normalization (1NF–3NF), foreign keys.",
+        resources: [
+          { name: "Mode SQL Tutorial", desc: "Best free SQL tutorial with real dataset practice built in.", url: "https://mode.com/sql-tutorial/", dot: "#2deca8" },
+          { name: "pgexercises.com", desc: "PostgreSQL-specific exercises from beginner to advanced. Great for interview prep.", url: "https://pgexercises.com", dot: "#2deca8" },
+          { name: "LeetCode SQL 50", desc: "Top 50 SQL interview problems in one curated study plan.", url: "https://leetcode.com/studyplan/top-sql-50/", dot: "#1aad80" },
+          { name: "PostgreSQL Official Docs", desc: "Authoritative reference for all Postgres-specific features.", url: "https://www.postgresql.org/docs/", dot: "#0f7a5a" },
+        ]
+      },
+      {
+        name: "REST API Design & HTTP",
+        tag: "Core backend skill",
+        what: "HTTP methods (GET/POST/PUT/PATCH/DELETE), status codes (2xx/4xx/5xx), headers, JSON, authentication flows, REST constraints, versioning strategies, pagination patterns, rate limiting, Postman/Insomnia.",
+        resources: [
+          { name: "Microsoft REST API Guidelines", desc: "Industry-standard REST guidelines used by real engineering teams.", url: "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design", dot: "#2deca8" },
+          { name: "MDN HTTP Docs", desc: "Everything about HTTP/1.1 and HTTP/2 with clear examples.", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP", dot: "#2deca8" },
+          { name: "Postman Learning Center", desc: "API testing, environments, collections, and documentation skills.", url: "https://learning.postman.com/", dot: "#1aad80" },
+        ]
+      },
+      {
+        name: "OOP & Clean Code Principles",
+        tag: "Every company tests this",
+        what: "Encapsulation, inheritance, polymorphism, abstraction. SOLID principles. Design patterns: Singleton, Factory, Observer, Strategy, Decorator. DRY, KISS, YAGNI. Code review mindset.",
+        resources: [
+          { name: "Clean Code — Robert C. Martin", desc: "The most cited book in software engineering. Must-read, non-negotiable.", url: "https://www.goodreads.com/book/show/3735293-clean-code", dot: "#2deca8" },
+          { name: "Refactoring Guru", desc: "Beautiful visual explanations of all design patterns and refactoring techniques.", url: "https://refactoring.guru/", dot: "#2deca8" },
+          { name: "DigitalOcean: SOLID Principles", desc: "Practical code examples for all 5 SOLID principles. Clear and concise.", url: "https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design", dot: "#1aad80" },
+        ]
+      },
+    ]
+  },
+  {
+    title: "Mid-Tier — Stands Out at Startups",
+    stars: "⭐⭐",
+    accent: "#4d9fff",
+    badgeBg: "rgba(77,159,255,0.12)",
+    badgeColor: "#4d9fff",
+    skills: [
+      {
+        name: "Node.js or FastAPI",
+        tag: "#1 hired skill at startups",
+        what: "Node.js: Express, middleware pipeline, routing, error handling, streaming, event emitter. FastAPI: Pydantic models, async endpoints, dependency injection, auto Swagger docs, background tasks.",
+        resources: [
+          { name: "The Odin Project (Node path)", desc: "Full free curriculum: Node → Express → MongoDB. Entirely project-based.", url: "https://www.theodinproject.com/paths/full-stack-javascript", dot: "#4d9fff" },
+          { name: "FastAPI Official Docs", desc: "Best framework docs in the Python ecosystem — covers absolutely everything.", url: "https://fastapi.tiangolo.com/", dot: "#4d9fff" },
+          { name: "Traversy Media: Node.js Crash Course", desc: "2-hour practical crash course. Best for quick ramp-up.", url: "https://www.youtube.com/watch?v=fBNz5xF-Kx4", dot: "#2a72cc" },
+          { name: "TechWithTim: FastAPI Full Tutorial", desc: "Beginner-friendly complete tutorial with a real project.", url: "https://www.youtube.com/watch?v=7t2alSnE2-I", dot: "#1e508f" },
+        ]
+      },
+      {
+        name: "MongoDB / NoSQL",
+        tag: "Most startups use Mongo",
+        what: "Documents, collections, BSON, CRUD operations, aggregation pipeline ($match/$group/$lookup), indexing strategies, schema design patterns, embedding vs referencing, Mongoose ODM, Atlas cloud.",
+        resources: [
+          { name: "MongoDB University (free)", desc: "Official free courses. M001 (basics) is the right starting point.", url: "https://learn.mongodb.com/", dot: "#4d9fff" },
+          { name: "Mongoose Docs", desc: "Official ODM docs. Focus on schema, validation, virtuals, population.", url: "https://mongoosejs.com/docs/", dot: "#4d9fff" },
+          { name: "Brad Traversy: MERN Stack Project", desc: "Build a full MERN app — real-world Mongo schema usage throughout.", url: "https://www.youtube.com/watch?v=-0exw-9YJBo", dot: "#2a72cc" },
+        ]
+      },
+      {
+        name: "Authentication — JWT, bcrypt, OAuth",
+        tag: "Security = seniority",
+        what: "Password hashing (bcrypt, argon2), JWT structure (header/payload/signature), refresh token rotation, OAuth 2.0 authorization code flow, PKCE, session vs token auth, HTTPS, CORS, CSRF protection.",
+        resources: [
+          { name: "JWT.io", desc: "Interactive JWT debugger plus the best explanation of JWT internals.", url: "https://jwt.io/introduction", dot: "#4d9fff" },
+          { name: "OWASP Authentication Cheat Sheet", desc: "Industry-standard security checklist. Read this before shipping any auth.", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", dot: "#4d9fff" },
+          { name: "OAuth 2.0 Simplified (free book)", desc: "Best plain-English explanation of all OAuth flows.", url: "https://www.oauth.com/", dot: "#2a72cc" },
+        ]
+      },
+      {
+        name: "Redis — Caching & Pub/Sub",
+        tag: "System design + performance",
+        what: "Key-value store, TTL, data structures (sorted sets, lists, hashes), pub/sub, Streams, cache-aside pattern, write-through caching, session storage, rate limiting with Redis, Lua scripting basics.",
+        resources: [
+          { name: "Redis University (free)", desc: "Official free courses. RU101 is the best starting point.", url: "https://university.redis.com/", dot: "#4d9fff" },
+          { name: "Redis Official Docs", desc: "Command reference, pattern guides, and architecture explanations.", url: "https://redis.io/docs/", dot: "#4d9fff" },
+          { name: "AWS: Caching Best Practices", desc: "Excellent breakdown of cache-aside, write-through, read-through patterns.", url: "https://aws.amazon.com/caching/best-practices/", dot: "#2a72cc" },
+        ]
+      },
+      {
+        name: "Docker & Containers",
+        tag: "DevOps basics expected in 2026",
+        what: "Dockerfile instructions, image layers, containers vs VMs, volumes, networking modes, docker-compose for multi-service apps, multi-stage builds, .dockerignore, container registries (DockerHub/ECR), env vars.",
+        resources: [
+          { name: "Docker Official Docs: Get Started", desc: "Official interactive tutorial in-browser. The best introduction.", url: "https://docs.docker.com/get-started/", dot: "#4d9fff" },
+          { name: "TechWorld with Nana: Docker Course", desc: "Most popular Docker YouTube course. Extremely clear.", url: "https://www.youtube.com/watch?v=3c-iBn73dDE", dot: "#4d9fff" },
+          { name: "Docker Deep Dive — Nigel Poulton", desc: "Short, practical book. Best Docker book for developers getting started.", url: "https://www.goodreads.com/book/show/36411996-docker-deep-dive", dot: "#2a72cc" },
+        ]
+      },
+      {
+        name: "Testing — Jest / Pytest",
+        tag: "Shows maturity",
+        what: "Unit vs integration vs e2e tests, test-driven development (TDD), mocking & stubbing, fixtures, code coverage, testing async code, snapshot testing, CI test pipeline integration.",
+        resources: [
+          { name: "Jest Official Docs", desc: "Full reference with examples. Covers all Jest APIs and configuration.", url: "https://jestjs.io/docs/getting-started", dot: "#4d9fff" },
+          { name: "Pytest Official Docs", desc: "Fixtures, parametrize, monkeypatching, plugins — all covered clearly.", url: "https://docs.pytest.org/en/stable/", dot: "#4d9fff" },
+          { name: "Test-Driven Development with Python (free)", desc: "TDD from scratch with real projects. Fully free online.", url: "https://www.obeythetestinggoat.com/", dot: "#2a72cc" },
+        ]
+      },
+    ]
+  },
+  {
+    title: "Advanced — Rare for Freshers = Instantly Hired",
+    stars: "⭐⭐⭐",
+    accent: "#f060b0",
+    badgeBg: "rgba(240,96,176,0.12)",
+    badgeColor: "#f060b0",
+    skills: [
+      {
+        name: "System Design (HLD & LLD)",
+        tag: "₹5L+ instant salary bump",
+        what: "HLD: load balancers, CDN, databases at scale, caching layers, message queues, microservices vs monolith, CAP theorem, consistency models. LLD: class diagrams, design patterns, API contract design.",
+        resources: [
+          { name: "System Design Primer (GitHub)", desc: "Most starred system design repo on GitHub. Free and comprehensive.", url: "https://github.com/donnemartin/system-design-primer", dot: "#f060b0" },
+          { name: "ByteByteGo — Alex Xu", desc: "Best visual system design content. Newsletter + YouTube both excellent.", url: "https://bytebytego.com/", dot: "#f060b0" },
+          { name: "Designing Data-Intensive Applications", desc: "The best technical book of the decade. Read chapters selectively.", url: "https://dataintensive.net/", dot: "#b03080" },
+          { name: "Grokking System Design (Educative)", desc: "Paid but very structured. Good if you prefer guided learning paths.", url: "https://www.educative.io/courses/grokking-modern-system-design-interview-for-engineers-managers", dot: "#7a1f55" },
+        ]
+      },
+      {
+        name: "AWS (EC2, S3, RDS, Lambda)",
+        tag: "Cloud = 2026 expectation",
+        what: "EC2 instances & security groups, IAM roles & policies, S3 buckets & lifecycle, RDS setup & snapshots, Lambda functions & layers, API Gateway, CloudWatch alarms, VPC basics, cost management.",
+        resources: [
+          { name: "AWS Free Tier (hands-on)", desc: "Build real things for free. Start here before any course or tutorial.", url: "https://aws.amazon.com/free/", dot: "#f060b0" },
+          { name: "AWS Skill Builder (official, free)", desc: "Official free courses. 'AWS Cloud Practitioner Essentials' is the entry point.", url: "https://skillbuilder.aws/", dot: "#f060b0" },
+          { name: "Cloud Resume Challenge", desc: "Build and deploy a real project on AWS. Best portfolio piece for freshers.", url: "https://cloudresumechallenge.dev/docs/the-challenge/aws/", dot: "#b03080" },
+        ]
+      },
+      {
+        name: "Kubernetes & CI/CD Pipelines",
+        tag: "DevOps maturity, rare in freshers",
+        what: "Pods, deployments, services, ingress, ConfigMaps/Secrets, namespaces, resource limits, Helm charts. CI/CD: GitHub Actions workflows, build → test → deploy pipelines, secrets management, rollbacks.",
+        resources: [
+          { name: "Kubernetes.io Official Docs", desc: "Interactive tutorials built into the docs. The right first stop.", url: "https://kubernetes.io/docs/tutorials/", dot: "#f060b0" },
+          { name: "TechWorld with Nana: K8s Course", desc: "Most comprehensive free Kubernetes course on YouTube.", url: "https://www.youtube.com/watch?v=X48VuDVv0do", dot: "#f060b0" },
+          { name: "GitHub Actions Docs", desc: "Build full CI/CD pipelines. Free for public repos.", url: "https://docs.github.com/en/actions", dot: "#b03080" },
+          { name: "Play with Kubernetes (browser)", desc: "Browser-based K8s cluster to practice without any local setup.", url: "https://labs.play-with-k8s.com/", dot: "#7a1f55" },
+        ]
+      },
+      {
+        name: "AI/LLM Integration (OpenAI, LangChain)",
+        tag: "Hottest skill in 2026",
+        what: "OpenAI API (chat completions, embeddings, function calling, Assistants), LangChain chains & agents, RAG pipelines, vector databases (Pinecone, Chroma, pgvector), prompt engineering, streaming responses.",
+        resources: [
+          { name: "OpenAI Platform Docs", desc: "Primary reference. Start with Chat Completions, then Assistants API.", url: "https://platform.openai.com/docs", dot: "#f060b0" },
+          { name: "LangChain Docs + Cookbooks", desc: "Official docs with real recipes. The RAG tutorial is essential reading.", url: "https://python.langchain.com/docs/get_started/introduction", dot: "#f060b0" },
+          { name: "DeepLearning.AI Short Courses (free)", desc: "Andrew Ng's free 1-hour LLM courses. 'LangChain for LLM Apps' is top-rated.", url: "https://learn.deeplearning.ai/", dot: "#b03080" },
+          { name: "Full Stack LLM Bootcamp (Berkeley)", desc: "Recorded lectures from UC Berkeley's LLM course. Production-focused.", url: "https://fullstackdeeplearning.com/llm-bootcamp/", dot: "#7a1f55" },
+        ]
+      },
+      {
+        name: "Kafka / Message Queues",
+        tag: "Distributed systems signal",
+        what: "Topics, partitions, consumer groups, offsets, producers & consumers, at-least-once vs exactly-once delivery, compaction, Kafka Streams basics, RabbitMQ as alternative, dead letter queues.",
+        resources: [
+          { name: "Confluent Kafka Tutorials (free)", desc: "Official tutorials from Kafka's creators. Start with 'Kafka 101'.", url: "https://developer.confluent.io/courses/apache-kafka/events/", dot: "#f060b0" },
+          { name: "Conduktor: Kafka for Beginners (Udemy)", desc: "Best beginner Kafka course with real hands-on projects.", url: "https://www.udemy.com/course/apache-kafka/", dot: "#b03080" },
+          { name: "Apache Kafka Design Docs", desc: "Official architecture docs explain the internals at depth.", url: "https://kafka.apache.org/documentation/", dot: "#7a1f55" },
+        ]
+      },
+      {
+        name: "Terraform (Infrastructure as Code)",
+        tag: "Earns SDE2 salary as fresher",
+        what: "HCL syntax, providers, resources, data sources, variables & outputs, state files & locking, modules, terraform plan/apply/destroy, remote state on S3, Terraform Cloud, AWS + Terraform integration.",
+        resources: [
+          { name: "HashiCorp Learn (official, free)", desc: "Hands-on interactive tutorials. 'Get Started — AWS' is the entry point.", url: "https://developer.hashicorp.com/terraform/tutorials", dot: "#f060b0" },
+          { name: "TechWorld with Nana: Terraform Course", desc: "Best free Terraform YouTube course. Extremely practical.", url: "https://www.youtube.com/watch?v=7xngnjfIlK4", dot: "#f060b0" },
+          { name: "Terraform: Up & Running (book)", desc: "Best book on Terraform with clear real-world examples.", url: "https://www.terraformupandrunning.com/", dot: "#b03080" },
+        ]
+      },
+    ]
+  },
+  {
+    title: "Soft Power — Clinch Tie-Breaks",
+    stars: "⭐ / ⭐⭐",
+    accent: "#ffb340",
+    badgeBg: "rgba(255,179,64,0.12)",
+    badgeColor: "#ffb340",
+    skills: [
+      {
+        name: "Technical Writing (Blogs / Docs)",
+        tag: "Shows communication + depth",
+        what: "Clear explanations of complex topics, writing README files that get stars, API documentation, tutorial writing. Builds online presence and proves depth of understanding to recruiters.",
+        resources: [
+          { name: "Hashnode", desc: "Best blogging platform for developers. Free, SEO-friendly, dev community.", url: "https://hashnode.com/", dot: "#ffb340" },
+          { name: "dev.to", desc: "Large developer community. Great for publishing first articles and getting feedback.", url: "https://dev.to/", dot: "#ffb340" },
+          { name: "Google Developer Style Guide", desc: "Industry-standard writing guide used by top tech companies worldwide.", url: "https://developers.google.com/style", dot: "#cc8820" },
+          { name: "Divio Documentation System", desc: "Framework distinguishing tutorials, how-tos, reference, and explanation.", url: "https://documentation.divio.com/", dot: "#995f10" },
+        ]
+      },
+      {
+        name: "LinkedIn Presence",
+        tag: "Builds inbound opportunities",
+        what: "Optimized profile headline & about section, posting 3x/week (learnings, builds, opinions), connecting with engineers and recruiters, sharing project screenshots, engagement strategy.",
+        resources: [
+          { name: "Resume Worded: LinkedIn Grader", desc: "Free LinkedIn profile grader and optimization tips tailored for tech roles.", url: "https://resumeworded.com/linkedin-review/", dot: "#ffb340" },
+          { name: "Taplio", desc: "Tool for drafting, scheduling, and analyzing LinkedIn content performance.", url: "https://taplio.com/", dot: "#cc8820" },
+          { name: "Follow: swyx, Cassidy Williams", desc: "Top developer voices for content inspiration on building in public.", url: "https://twitter.com/swyx", dot: "#995f10" },
+        ]
+      },
+      {
+        name: "Competitive Programming (Codeforces)",
+        tag: "Shows raw problem-solving",
+        what: "Codeforces Div. 2 A/B/C problems, AtCoder Beginner Contests, algorithmic thinking, time complexity optimization under contest pressure, learning from editorials.",
+        resources: [
+          { name: "Codeforces", desc: "Primary CP platform. Aim for Rating 1200+ (consistent Div. 2 A/B solver).", url: "https://codeforces.com/", dot: "#ffb340" },
+          { name: "CSES Problem Set", desc: "Best curated problem set to learn algorithms in a structured order.", url: "https://cses.fi/problemset/", dot: "#ffb340" },
+          { name: "Competitive Programmer's Handbook (free)", desc: "Free 300-page book covering every CP algorithm and technique.", url: "https://cses.fi/book/book.pdf", dot: "#cc8820" },
+          { name: "AtCoder", desc: "High-quality Japanese CP platform with excellent beginner contests.", url: "https://atcoder.jp/", dot: "#995f10" },
+        ]
+      },
+      {
+        name: "Open Source Contributions",
+        tag: "Merged PRs = instant credibility",
+        what: "Finding good-first-issues, reading and understanding large codebases, writing quality PRs with clean commits and descriptions, professional communication in GitHub issues, maintaining your own tools.",
+        resources: [
+          { name: "Good First Issues", desc: "Curated list of beginner-friendly issues across thousands of repos.", url: "https://goodfirstissues.com/", dot: "#ffb340" },
+          { name: "First Contributions (GitHub)", desc: "Step-by-step guide for making your very first open source PR.", url: "https://github.com/firstcontributions/first-contributions", dot: "#ffb340" },
+          { name: "CodeTriage", desc: "Daily email of open issues from projects you choose to follow.", url: "https://www.codetriage.com/", dot: "#cc8820" },
+          { name: "Up For Grabs", desc: "Curated list of projects actively welcoming help from newcomers.", url: "https://up-for-grabs.net/", dot: "#995f10" },
+        ]
+      },
+    ]
+  }
+];
+
+let currentFilter = 'all';
+let currentSearch = '';
+
+function highlight(text, query) {
+  if (!query) return text;
+  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function render() {
+  const main = document.getElementById('main');
+  const q = currentSearch.toLowerCase().trim();
+  let html = '';
+
+  TIERS.forEach((tier, ti) => {
+    if (currentFilter !== 'all' && currentFilter !== String(ti)) return;
+
+    const visSkills = tier.skills.filter(s => {
+      if (!q) return true;
+      return (s.name + s.tag + s.what + s.resources.map(r=>r.name+r.desc).join(' ')).toLowerCase().includes(q);
+    });
+
+    if (!visSkills.length) return;
+
+    html += `<div class="tier-section" style="animation-delay:${ti*0.06}s">`;
+    html += `<div class="tier-heading">
+      <span class="tier-badge" style="background:${tier.badgeBg};color:${tier.badgeColor}">${tier.title}</span>
+      <span class="tier-stars">${tier.stars}</span>
+    </div>`;
+    html += `<div class="skill-grid">`;
+
+    visSkills.forEach(s => {
+      const id = 'card-' + s.name.replace(/\W+/g,'-');
+      const isOpen = document.getElementById(id)?.classList.contains('open') || false;
+      html += `<div class="skill-card${isOpen?' open':''}" id="${id}" onclick="toggleCard('${id}','${tier.accent}')">
+        <div class="card-header">
+          <div class="card-left">
+            <div class="card-name">${highlight(s.name, currentSearch)}</div>
+            <div class="card-tag" style="color:${tier.accent}">${highlight(s.tag, currentSearch)}</div>
+          </div>
+          <div class="card-arrow" id="arrow-${id}">
+            <svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
+          </div>
+        </div>
+        <div class="card-body${isOpen?' open':''}" id="body-${id}">
+          <div class="section-label">What to learn</div>
+          <div class="what-text">${highlight(s.what, currentSearch)}</div>
+          <div class="section-label" style="margin-top:14px">Resources</div>
+          <div class="resources">
+            ${s.resources.map(r=>`
+              <a class="resource-item" href="${r.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                <div class="resource-dot" style="background:${r.dot}"></div>
+                <div class="resource-info">
+                  <div class="resource-name">${highlight(r.name, currentSearch)}</div>
+                  <div class="resource-desc">${highlight(r.desc, currentSearch)}</div>
+                  <div class="resource-url">${r.url.replace('https://','').split('/')[0]} →</div>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      </div>`;
+    });
+
+    html += '</div></div>';
+  });
+
+  if (!html) {
+    html = `<div class="no-results">No skills match "${currentSearch}"</div>`;
+  }
+
+  main.innerHTML = html;
+}
+
+function toggleCard(id, accent) {
+  const card = document.getElementById(id);
+  const body = document.getElementById('body-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  const isOpen = card.classList.contains('open');
+  card.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+  if (!isOpen) {
+    arrow.style.background = accent + '22';
+  } else {
+    arrow.style.background = '';
+  }
+}
+
+function filterAll(val) {
+  currentSearch = val;
+  render();
+}
+
+function setFilter(tier, btn) {
+  currentFilter = tier;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.className = 'filter-btn';
+  });
+  const accs = ['active', 'active', 'active-blue', 'active-pink', 'active-amber'];
+  btn.className = 'filter-btn ' + (tier === 'all' ? 'active' : accs[parseInt(tier)+1] || 'active');
+  render();
+}
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  document.getElementById('progress').style.width = progress + '%';
+
+  const btn = document.getElementById('topBtn');
+  btn.classList.toggle('visible', scrollTop > 400);
+});
+
+render();
+</script>
+</body>
+</html>
